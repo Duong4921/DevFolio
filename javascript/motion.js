@@ -101,19 +101,22 @@
     return best;
   };
 
-  const makeBtn = (cls, html, label) => {
+  // Chuoi giao dien lay tu he thong da ngon ngu (i18n.js)
+  const T = (k) => (window.I18N ? window.I18N.t(k) : k);
+  const makeBtn = (cls, html, ariaKey) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = cls;
     b.innerHTML = html;
-    b.setAttribute('aria-label', label);
+    b.setAttribute('aria-label', T(ariaKey));
+    b.setAttribute('data-i18n-attrs', 'aria-label=' + ariaKey);
     document.body.appendChild(b);
     return b;
   };
   const hint = makeBtn('next-slide-btn is-hidden',
-    '<span>Cuộn xuống</span><i class="fa-solid fa-chevron-down"></i>', 'Xuống slide tiếp theo');
+    '<span data-i18n="nav_down">' + T('nav_down') + '</span><i class="fa-solid fa-chevron-down"></i>', 'nav_down_aria');
   const backBtn = makeBtn('prev-slide-btn is-hidden',
-    '<i class="fa-solid fa-chevron-up"></i><span>Cuộn lên</span>', 'Lên slide trước');
+    '<i class="fa-solid fa-chevron-up"></i><span data-i18n="nav_up">' + T('nav_up') + '</span>', 'nav_up_aria');
 
   // Chi hien nut khi con cuon duoc theo huong do
   const renderHint = () => {
@@ -207,6 +210,8 @@
   const mo = new MutationObserver(rebuild);
   $$('.portfolio-tab-content').forEach((p) => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
   $$('.project-expand-btn').forEach((b) => b.addEventListener('click', () => setTimeout(onScroll, 450)));
+  // Doi ngon ngu -> do dai chu thay doi -> tinh lai hinh hoc cac slide
+  window.addEventListener('i18n:change', rebuild);
 
   /* ------------------------------------------------------------------
      Khoi dong: man che intro -> hero vao cuoc
@@ -256,12 +261,33 @@
     update();
     setTimeout(focusHeroText, 1600);
   };
-  if (curtain && !reduce) {
-    setTimeout(() => {
-      curtain.classList.add('lift');
-      setTimeout(begin, 700);
-      setTimeout(() => curtain.remove(), 1700);
-    }, 3200);
+  // Lan dau vao web: intro dung lai o man chon ngon ngu (VI / EN). Lan sau: nho lua chon.
+  const needPick = !!curtain && !!window.I18N && !window.I18N.hasChoice();
+
+  const lift = () => {
+    curtain.classList.add('lift');
+    setTimeout(begin, 700);
+    setTimeout(() => curtain.remove(), 1700);
+  };
+
+  if (needPick) {
+    curtain.style.animation = 'none'; // tat co che tu an man che, cho den khi nguoi dung chon
+    if (reduce) curtain.style.display = 'flex';
+    const showPicker = () => {
+      curtain.classList.add('pick');
+      const first = $('[data-lang-pick]', curtain);
+      if (first) first.focus({ preventScroll: true });
+    };
+    setTimeout(showPicker, reduce ? 0 : 2300);
+    $$('[data-lang-pick]', curtain).forEach((b) => {
+      b.addEventListener('click', () => {
+        window.I18N.set(b.getAttribute('data-lang-pick'), true);
+        curtain.classList.remove('pick');
+        if (reduce) { curtain.remove(); begin(); } else { setTimeout(lift, 450); }
+      });
+    });
+  } else if (curtain && !reduce) {
+    setTimeout(lift, 3200);
   } else {
     if (curtain) curtain.remove();
     begin();
