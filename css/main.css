@@ -3052,3 +3052,8 @@ body.light-mode .lang-toggle button.is-active { color: #ffffff; }
   .lang-toggle { top: 1.4rem; right: 6.6rem; }
   .lang-toggle button { min-width: 3.4rem; padding: 0.6rem 0.9rem; }
 }
+
+/* Dong su kien: nhin ro la bam duoc */
+a.project-event-note { flex-wrap: wrap; cursor: pointer; padding: 0.7rem 1.1rem; transition: transform 0.3s var(--ease), border-color 0.3s ease; }
+a.project-event-note:hover { transform: translateY(-2px); border-color: var(--accent-secondary); }
+a.project-event-note .event-more { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.4rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

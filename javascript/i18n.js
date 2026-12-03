@@ -482,6 +482,22 @@
   "vi": "Xuống slide tiếp theo",
   "en": "Next slide"
  },
+ "ev_vr": {
+  "vi": "Trưng bày quảng bá tại “Sắc màu Văn hóa Việt Nam” 2026 · Hưng Yên, 22/11/2026",
+  "en": "Showcased at “Colors of Vietnamese Culture” 2026 · Hung Yen, 22 Nov 2026"
+ },
+ "ev_vr_title": {
+  "vi": "Bài viết về chương trình (Bộ VHTTDL)",
+  "en": "Article about the event (Ministry of Culture, Sports and Tourism, in Vietnamese)"
+ },
+ "ev_vr_more": {
+  "vi": "Xem bài viết",
+  "en": "Read article"
+ },
+ "ev_photo": {
+  "vi": "Trải nghiệm kính VR tại gian FPT Polytechnic – “Sắc màu Văn hóa Việt Nam” 2026 (Ảnh: Cổng TTĐT Bộ VHTTDL)",
+  "en": "Trying the VR headset at the FPT Polytechnic booth – “Colors of Vietnamese Culture” 2026 (Photo: Ministry of Culture, Sports and Tourism portal)"
+ },
  "cv_href": {
   "vi": "./assets/Pham-Duc-Duong-DevIntern.pdf",
   "en": "./assets/Pham-Duc-Duong-GameDeveloper-EN.pdf"
